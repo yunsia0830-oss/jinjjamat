@@ -3,7 +3,7 @@
   text-decoration: none;
   color: inherit;
   background: #fff;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   transition: transform 0.2s, box-shadow 0.2s;
@@ -11,7 +11,7 @@
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.13);
 }
 
 .card-image {
@@ -25,6 +25,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.card:hover .card-image img {
+  transform: scale(1.04);
 }
 
 .card-image-placeholder {
@@ -34,6 +39,7 @@
   align-items: center;
   justify-content: center;
   font-size: 2.5rem;
+  background: #fdf0f0;
 }
 
 .card-body {
@@ -41,22 +47,64 @@
 }
 
 .card-category {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: #e84041;
-  font-weight: 600;
+  font-weight: 700;
   background: #fff0f0;
   padding: 2px 8px;
   border-radius: 20px;
+  letter-spacing: 0.02em;
 }
 
 .card-name {
   margin: 8px 0 4px;
   font-size: 1rem;
   font-weight: 700;
+  color: #1a1a1a;
 }
 
 .card-address {
   font-size: 0.82rem;
-  color: #888;
-  margin: 0;
+  color: #999;
+  margin: 0 0 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+}
+
+.card-stars {
+  display: flex;
+  gap: 1px;
+}
+
+.star {
+  color: #ddd;
+  font-size: 0.85rem;
+}
+
+.star.filled {
+  color: #f5a623;
+}
+
+.card-rating-value {
+  font-weight: 700;
+  color: #1a1a1a;
+  font-size: 0.85rem;
+}
+
+.card-review-count {
+  color: #bbb;
+  font-size: 0.78rem;
+}
+
+.card-no-review {
+  color: #ccc;
+  font-size: 0.78rem;
 }

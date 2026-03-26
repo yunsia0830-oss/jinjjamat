@@ -3,32 +3,45 @@ import { supabase } from '../lib/supabase'
 import RestaurantCard from '../components/RestaurantCard'
 import './Home.css'
 
-const CATEGORIES = ['전체', '한식', '중식', '일식', '양식', '분식', '카페']
+const CATEGORIES = [
+  { label: '전체', emoji: '🍽️' },
+  { label: '한식', emoji: '🍚' },
+  { label: '중식', emoji: '🥢' },
+  { label: '일식', emoji: '🍣' },
+  { label: '양식', emoji: '🍝' },
+  { label: '분식', emoji: '🍜' },
+  { label: '카페', emoji: '☕' },
+]
 
 export default function Home() {
-  const [restaurants, setRestaurants] = useState([])
+  const [stores, setStores] = useState([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('전체')
 
   useEffect(() => {
-    fetchRestaurants()
+    fetchStores()
   }, [])
 
-  async function fetchRestaurants() {
+  async function fetchStores() {
     setLoading(true)
     const { data, error } = await supabase
-      .from('restaurants')
+      .from('stores')
       .select('*')
       .order('created_at', { ascending: false })
 
-    if (!error) setRestaurants(data)
+    if (error) {
+      console.error('stores 조회 에러:', error)
+    } else {
+      console.log('stores 데이터:', data)
+      setStores(data)
+    }
     setLoading(false)
   }
 
-  const filtered = restaurants.filter(r => {
-    const matchCategory = selectedCategory === '전체' || r.category === selectedCategory
-    const matchSearch = r.name?.includes(search) || r.address?.includes(search)
+  const filtered = stores.filter(s => {
+    const matchCategory = selectedCategory === '전체' || s.category === selectedCategory
+    const matchSearch = s.name?.includes(search) || s.address?.includes(search)
     return matchCategory && matchSearch
   })
 
@@ -37,34 +50,50 @@ export default function Home() {
       <div className="home-hero">
         <h1>숭실대 주변 진짜 맛집</h1>
         <p>직접 먹어본 맛집만 모았습니다</p>
-        <input
-          className="search-input"
-          type="text"
-          placeholder="식당 이름이나 주소로 검색..."
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-        />
+        <div className="search-wrap">
+          <span className="search-icon">🔍</span>
+          <input
+            className="search-input"
+            type="text"
+            placeholder="식당 이름이나 주소로 검색..."
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+          />
+        </div>
       </div>
 
       <div className="category-bar">
-        {CATEGORIES.map(cat => (
+        {CATEGORIES.map(({ label, emoji }) => (
           <button
-            key={cat}
-            className={`category-btn ${selectedCategory === cat ? 'active' : ''}`}
-            onClick={() => setSelectedCategory(cat)}
+            key={label}
+            className={`category-btn ${selectedCategory === label ? 'active' : ''}`}
+            onClick={() => setSelectedCategory(label)}
           >
-            {cat}
+            <span className="cat-emoji">{emoji}</span>
+            <span>{label}</span>
           </button>
         ))}
       </div>
 
+      {!loading && (
+        <p className="result-count">
+          {selectedCategory !== '전체' ? `${selectedCategory} · ` : ''}
+          총 {filtered.length}곳
+        </p>
+      )}
+
       <div className="restaurant-grid">
-        {loading && <p className="loading">불러오는 중...</p>}
-        {!loading && filtered.length === 0 && (
-          <p className="empty">등록된 맛집이 없어요 😢</p>
+        {loading && (
+          <div className="loading">
+            <div className="loading-spinner" />
+            <p>맛집 불러오는 중...</p>
+          </div>
         )}
-        {filtered.map(r => (
-          <RestaurantCard key={r.id} restaurant={r} />
+        {!loading && filtered.length === 0 && (
+          <p className="empty">등록된 맛집이 없어요</p>
+        )}
+        {filtered.map(store => (
+          <RestaurantCard key={store.id} restaurant={store} />
         ))}
       </div>
     </div>
