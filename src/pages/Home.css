@@ -1,0 +1,74 @@
+.home {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+.home-hero {
+  text-align: center;
+  padding: 48px 20px 32px;
+}
+
+.home-hero h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.home-hero p {
+  color: #888;
+  margin-bottom: 24px;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 480px;
+  padding: 12px 20px;
+  border: 2px solid #eee;
+  border-radius: 30px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  border-color: #e84041;
+}
+
+.category-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.category-btn {
+  padding: 6px 16px;
+  border: 1.5px solid #ddd;
+  border-radius: 20px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.15s;
+}
+
+.category-btn.active {
+  background: #e84041;
+  color: #fff;
+  border-color: #e84041;
+}
+
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.loading, .empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #aaa;
+  padding: 60px 0;
+  font-size: 1rem;
+}
